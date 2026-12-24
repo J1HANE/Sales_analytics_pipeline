@@ -1,0 +1,23 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.38010.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "ETL_Ventes_2019", "ETL_Ventes_2019.dtproj", "{0D92081F-DC73-4E7A-8A2A-C17EA7E5DAE4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0D92081F-DC73-4E7A-8A2A-C17EA7E5DAE4}.Development|Default.ActiveCfg = Development
+		{0D92081F-DC73-4E7A-8A2A-C17EA7E5DAE4}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {32E72864-5450-4A96-84A2-3953584B289C}
+	EndGlobalSection
+EndGlobal
+
