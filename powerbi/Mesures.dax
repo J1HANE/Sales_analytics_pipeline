@@ -1,0 +1,141 @@
+// =====================================================================
+//  Projet Power BI - Atelier_Ventes.pbix
+//  Partie 4 (table Calendrier) et Partie 5 (mesures DAX)
+//
+//  Source : datamart DM_Ventes (SQL Server, instance localhost\NAMOS)
+//  Toutes les mesures sont rangées dans la table Fact_Ventes.
+//  Valeurs de référence : année 2025 complète, sans filtre.
+//
+//  Ce fichier s'exécute tel quel dans la vue de requête DAX de
+//  Power BI Desktop, dans DAX Studio ou dans Tabular Editor.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+//  Partie 4 - Table calculée Calendrier
+//  Modélisation > Nouvelle table. Marquée comme table de dates (colonne Date).
+//  Mois est trié par MoisNum (Outils de colonne > Trier par colonne).
+//
+//  Relations (schéma en étoile, plusieurs-à-un, filtre unidirectionnel) :
+//    Fact_Ventes[ID_Client]  -> Dim_Client[ID_Client]
+//    Fact_Ventes[ID_Produit] -> Dim_Produit[ID_Produit]
+//    Fact_Ventes[Date_Vente] -> Calendrier[Date]
+// ---------------------------------------------------------------------
+//
+//  Calendrier =
+//  ADDCOLUMNS(
+//      CALENDAR(DATE(2025,1,1), DATE(2025,12,31)),
+//      "Annee", YEAR([Date]),
+//      "MoisNum", MONTH([Date]),
+//      "Mois", FORMAT([Date], "mmmm"),
+//      "Trimestre", "T" & QUARTER([Date])
+//  )
+
+
+DEFINE
+
+    // -----------------------------------------------------------------
+    //  Partie 5 - Mesures de base
+    // -----------------------------------------------------------------
+
+    // Chiffre d'affaires net de remise : quantité x prix unitaire x (1 - remise).
+    // Référence : 433 142,50
+    MEASURE Fact_Ventes[CA] =
+        SUMX(Fact_Ventes, Fact_Ventes[Quantite] * RELATED(Dim_Produit[Prix_Unitaire]) * (1 - Fact_Ventes[Remise]))
+
+    // Coût d'achat des produits vendus : quantité x coût unitaire.
+    // Référence : 344 890,00
+    MEASURE Fact_Ventes[Cout Total] =
+        SUMX(Fact_Ventes, Fact_Ventes[Quantite] * RELATED(Dim_Produit[Cout_Unitaire]))
+
+    // Marge brute.
+    // Référence : 88 252,50
+    MEASURE Fact_Ventes[Marge] =
+        [CA] - [Cout Total]
+
+    // Marge rapportée au CA. DIVIDE renvoie BLANK au lieu d'une erreur si CA = 0.
+    // Format : pourcentage (0.00 %). Référence : 20,37 %
+    MEASURE Fact_Ventes[Taux de Marge] =
+        DIVIDE([Marge], [CA])
+
+    // Nombre de lignes de vente.
+    // Format : entier. Référence : 65
+    MEASURE Fact_Ventes[Nb Ventes] =
+        COUNTROWS(Fact_Ventes)
+
+    // CA moyen par vente.
+    // Référence : 6 663,73
+    MEASURE Fact_Ventes[PanierMoyen] =
+        DIVIDE([CA], [Nb Ventes])
+
+
+    // -----------------------------------------------------------------
+    //  Partie 5 - Mesures avec CALCULATE
+    // -----------------------------------------------------------------
+
+    // CA limité à la catégorie Informatique, quel que soit le filtre de catégorie.
+    // Référence : 295 635,00
+    MEASURE Fact_Ventes[CAInformatique] =
+        CALCULATE([CA], Dim_Produit[Categorie] = "Informatique")
+
+    // Part du CA du produit (ou de la catégorie) dans le CA de tous les produits.
+    // ALL(Dim_Produit) retire le filtre produit au dénominateur.
+    // Format : pourcentage. Référence : Informatique = 68,25 %, total = 100 %
+    MEASURE Fact_Ventes[PartCAProduit] =
+        DIVIDE([CA], CALCULATE([CA], ALL(Dim_Produit)))
+
+    // Classement des clients par CA décroissant (1 = meilleur client).
+    // HASONEVALUE laisse la ligne Total vide ; Dense : pas de trou en cas d'égalité.
+    // Format : entier. Référence : Souss Services = 1
+    MEASURE Fact_Ventes[Rang Client] =
+        IF(HASONEVALUE(Dim_Client[Nom_Client]), RANKX(ALL(Dim_Client[Nom_Client]), [CA], , DESC, Dense))
+
+
+    // -----------------------------------------------------------------
+    //  Partie 5 - Intelligence temporelle (nécessite la table Calendrier)
+    // -----------------------------------------------------------------
+
+    // CA cumulé depuis le 1er janvier (Year To Date).
+    // Référence : décembre = 433 142,50 (CA de l'année)
+    MEASURE Fact_Ventes[CACumule] =
+        TOTALYTD([CA], Calendrier[Date])
+
+    // CA du mois précédent, pour la comparaison mois par mois.
+    // Référence : février = 17 650,00 (CA de janvier)
+    MEASURE Fact_Ventes[CAMoisPrecedent] =
+        CALCULATE([CA], DATEADD(Calendrier[Date], -1, MONTH))
+
+    // Évolution du CA par rapport au mois précédent.
+    // ISINSCOPE laisse la ligne Total vide (une évolution annuelle n'aurait pas de sens) ;
+    // janvier est vide car il n'a pas de mois précédent.
+    // Format : pourcentage, police rouge si < 0 et verte si > 0 (page Détails).
+    // Référence : février = 70,54 %, mars = -48,62 %
+    MEASURE Fact_Ventes[Evolution%] =
+        IF(ISINSCOPE(Calendrier[Mois]), DIVIDE([CA] - [CAMoisPrecedent], [CAMoisPrecedent]))
+
+
+// ---------------------------------------------------------------------
+//  Contrôle : valeurs de toutes les mesures sur l'année 2025
+// ---------------------------------------------------------------------
+EVALUATE
+ROW(
+    "CA", [CA],
+    "Cout Total", [Cout Total],
+    "Marge", [Marge],
+    "Taux de Marge", [Taux de Marge],
+    "Nb Ventes", [Nb Ventes],
+    "PanierMoyen", [PanierMoyen],
+    "CAInformatique", [CAInformatique]
+)
+
+// Contrôle par mois : CA, CA cumulé, mois précédent et évolution
+EVALUATE
+SUMMARIZECOLUMNS(
+    Calendrier[MoisNum],
+    Calendrier[Mois],
+    "CA", [CA],
+    "CACumule", [CACumule],
+    "CAMoisPrecedent", [CAMoisPrecedent],
+    "Evolution%", [Evolution%]
+)
+ORDER BY Calendrier[MoisNum]

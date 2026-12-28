@@ -21,9 +21,11 @@
       DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
       DTS:DTSID="{45509655-A2E4-499F-9126-039CD8401AA6}"
       DTS:ObjectName="ADO_DM_Ventes">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Data Source=&quot; + @[$Project::ServerName] + &quot;;Initial Catalog=DM_Ventes;Integrated Security=True;TrustServerCertificate=True;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
-          DTS:ConnectionString="Data Source=localhost\DS2;Initial Catalog=DM_Ventes;Integrated Security=True;Application Name=SSIS-Charge_DM_Ventes-{45509655-A2E4-499F-9126-039CD8401AA6}localhost\DS2.DM_Ventes 1;" />
+          DTS:ConnectionString="Data Source=localhost\NAMOS;Initial Catalog=DM_Ventes;Integrated Security=True;Application Name=SSIS-Charge_DM_Ventes-{45509655-A2E4-499F-9126-039CD8401AA6}localhost\DS2.DM_Ventes 1;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -31,11 +33,13 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{F47CCFE1-5DB4-4321-B4D6-823C684C94AB}"
       DTS:ObjectName="Excel Connection Manager">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Provider=Microsoft.ACE.OLEDB.12.0;Data Source=&quot; + @[$Project::DataFolder] + &quot;\\Client.xlsx;Extended Properties=\&quot;EXCEL 12.0 XML;HDR=YES\&quot;;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=c:\Users\nyire\Desktop\projects-gi3\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -43,11 +47,13 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{3EC11F66-9470-4B41-9CC7-58AC6EF0712F}"
       DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Provider=Microsoft.ACE.OLEDB.12.0;Data Source=&quot; + @[$Project::DataFolder] + &quot;\\Client.xlsx;Extended Properties=\&quot;EXCEL 12.0 XML;HDR=YES\&quot;;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 8.0;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=c:\Users\nyire\Desktop\projects-gi3\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -55,11 +61,13 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{E275FB87-F770-4065-AD95-C8B74F2B898F}"
       DTS:ObjectName="Excel Connection Manager 2">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Provider=Microsoft.ACE.OLEDB.12.0;Data Source=&quot; + @[$Project::DataFolder] + &quot;\\Client.xlsx;Extended Properties=\&quot;EXCEL 12.0 XML;HDR=YES\&quot;;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=c:\Users\nyire\Desktop\projects-gi3\Sales_analytics_pipeline\data\Client.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -67,11 +75,13 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{009427C4-C0C1-4EEF-BA0F-1242357FF12F}"
       DTS:ObjectName="Excel Connection Manager 3">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Provider=Microsoft.ACE.OLEDB.12.0;Data Source=&quot; + @[$Project::DataFolder] + &quot;\\Produit.xlsx;Extended Properties=\&quot;EXCEL 12.0 XML;HDR=YES\&quot;;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data\Produit.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=c:\Users\nyire\Desktop\projects-gi3\Sales_analytics_pipeline\data\Produit.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -79,11 +89,13 @@
       DTS:CreationName="EXCEL"
       DTS:DTSID="{98199468-0881-4CE5-A3D4-69B6F81EC69A}"
       DTS:ObjectName="Excel Connection Manager 4">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Provider=Microsoft.ACE.OLEDB.12.0;Data Source=&quot; + @[$Project::DataFolder] + &quot;\\Ventes.xlsx;Extended Properties=\&quot;EXCEL 12.0 XML;HDR=YES\&quot;;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="0"
           DTS:ConnectRetryInterval="0"
-          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data\Ventes.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=c:\Users\nyire\Desktop\projects-gi3\Sales_analytics_pipeline\data\Ventes.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -91,11 +103,13 @@
       DTS:CreationName="OLEDB"
       DTS:DTSID="{E0E9E3F7-891E-406D-987B-96E1FB8F4782}"
       DTS:ObjectName="localhost\DS2.DM_Ventes">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">&quot;Data Source=&quot; + @[$Project::ServerName] + &quot;;Initial Catalog=DM_Ventes;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Trust Server Certificate=True;&quot;</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\DS2;Initial Catalog=DM_Ventes;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Charge_DM_Ventes-{E0E9E3F7-891E-406D-987B-96E1FB8F4782}localhost\DS2.DM_Ventes;Trust Server Certificate=True;" />
+          DTS:ConnectionString="Data Source=localhost\NAMOS;Initial Catalog=DM_Ventes;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Charge_DM_Ventes-{E0E9E3F7-891E-406D-987B-96E1FB8F4782}localhost\DS2.DM_Ventes;Trust Server Certificate=True;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
   </DTS:ConnectionManagers>

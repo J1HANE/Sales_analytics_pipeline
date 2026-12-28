@@ -10,7 +10,7 @@
 ## À livrer dans ce dossier
 
 - `Atelier_Ventes.pbix` — rapport final (modèle + les 2 pages)
-- Mesures DAX documentées (script `.dax` ou captures)
+- Mesures DAX documentées : [`Mesures.dax`](Mesures.dax) (table Calendrier, 12 mesures, requêtes de contrôle)
 
 ## Ordre conseillé
 

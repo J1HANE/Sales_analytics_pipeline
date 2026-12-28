@@ -36,7 +36,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Run Char
 		@retry_attempts=0, 
 		@retry_interval=0, 
 		@os_run_priority=0, @subsystem=N'CmdExec', 
-		@command=N'"C:\Program Files (x86)\Microsoft SQL Server\130\DTS\Binn\DTExec.exe" /Project "C:\SSIS\ETL_Ventes.ispac" /Package "Charge_DM_Ventes.dtsx" /Reporting E', 
+		@command=N'"C:\Program Files (x86)\Microsoft SQL Server\130\DTS\Binn\DTExec.exe" /Project "C:\SSIS\ETL_Ventes.ispac" /Package "Charge_DM_Ventes.dtsx" /Set "\Package.Variables[$Project::ServerName]";"localhost\DS2" /Set "\Package.Variables[$Project::DataFolder]";"C:\Users\hp\Documents\Codex\2026-12-23\on\Sales_analytics_pipeline\data" /Reporting E',
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 EXEC @ReturnCode = msdb.dbo.sp_update_job @job_id = @jobId, @start_step_id = 1
